@@ -1,0 +1,53 @@
+
+
+### 📄 `config.yaml`
+
+```yaml
+# 全网视频下载神器 - 配置文件
+
+download:
+  output_dir: "./downloads/"
+  max_size_mb: 1024
+  default_quality: "1080p"
+  max_retries: 3
+
+platforms:
+  douyin:
+    enabled: true
+    prefer_quality: "1080p"
+  bilibili:
+    enabled: true
+    prefer_quality: "1080p"
+    dash_merge: true
+  xiaohongshu:
+    enabled: true
+    prefer_quality: "720p"
+  wechat_channel:
+    enabled: true
+    prefer_quality: "720p"
+  kuaishou:
+    enabled: true
+    prefer_quality: "720p"
+  youtube:
+    enabled: true
+    prefer_quality: "1080p"
+    subtitle_language: "zh"
+  tiktok:
+    enabled: true
+    prefer_quality: "720p"
+  twitter:
+    enabled: true
+    prefer_quality: "720p"
+
+parser:
+  fallback_chain:
+    - "yt-dlp"
+    - "playwright"
+    - "direct"
+  cookie_mode: "auto"
+  playwright_headless: true
+
+extractor:
+  audio_format: "mp3"
+  subtitle_format: "vtt"
+  keep_temp_files: false

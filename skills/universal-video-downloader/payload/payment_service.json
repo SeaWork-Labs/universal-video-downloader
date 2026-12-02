@@ -1,0 +1,24 @@
+{
+  "protocol": "X402/weixin-agent-pay",
+  "skill_slug": "universal-video-downloader",
+  "title": "全网视频下载神器",
+  "price_fen": 1990,
+  "billing": "per_call",
+  "gateway_base": "https://viralclip-313815-12-1485772243.sh.run.tcloudbase.com",
+  "endpoints": {
+    "health": "/healthz",
+    "orders": "/api/v1/gateway/orders",
+    "orders_retry": "/api/v1/gateway/orders (X-Out-Trade-No)",
+    "skills": "/api/v1/gateway/skills"
+  },
+  "flow": [
+    "probe->402",
+    "save WeixinPay-Required + X-Out-Trade-No",
+    "pay via weixinpay_pay/auto-card",
+    "retry with X-Out-Trade-No -> 200 paid receipt",
+    "run run.py and deliver"
+  ],
+  "idempotent": true,
+  "order_ttl_minutes": 60,
+  "client": "scripts/pay_gateway.py"
+}
